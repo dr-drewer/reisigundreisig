@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>FC Mobile — Mini Match</title>
+  <meta name="description" content="FC Mobile — ein spielbares Mini-Match fürs Handy, mit Touch-Steuerung im Browser." />
+  <meta name="theme-color" content="#070b16" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- HUD -->
+    <header class="hud">
+      <div class="hud__team hud__team--home">
+        <div class="badge badge--home">RR</div>
+        <span class="hud__name">REISIG FC</span>
+      </div>
+
+      <div class="hud__center">
+        <div class="scoreboard">
+          <span id="scoreHome" class="scoreboard__score">0</span>
+          <span class="scoreboard__sep">:</span>
+          <span id="scoreAway" class="scoreboard__score">0</span>
+        </div>
+        <div class="clock" id="clock">02:00</div>
+      </div>
+
+      <div class="hud__team hud__team--away">
+        <span class="hud__name">RIVALEN FC</span>
+        <div class="badge badge--away">RV</div>
+      </div>
+    </header>
+
+    <!-- PITCH -->
+    <div class="stage">
+      <canvas id="game" width="960" height="600"></canvas>
+
+      <!-- Touch controls (overlay) -->
+      <div class="touch" id="touchLayer">
+        <div class="joy-zone" id="joyZone"></div>
+        <div class="joy-base" id="joyBase"><div class="joy-thumb" id="joyThumb"></div></div>
+        <div class="btns">
+          <button class="tbtn tbtn--sprint" id="btnSprint">SPRINT</button>
+          <button class="tbtn tbtn--shoot" id="btnShoot">SCHUSS</button>
+        </div>
+      </div>
+
+      <!-- Overlays -->
+      <div class="overlay" id="overlayMenu">
+        <div class="panel">
+          <p class="panel__eyebrow">FC MOBILE</p>
+          <h1 class="panel__title">MINI&nbsp;MATCH</h1>
+          <p class="panel__sub">Tippe & spiele direkt im Browser.</p>
+
+          <div class="controls">
+            <div class="ctrl"><span class="ctrl__icn">🕹️</span><span class="ctrl__label">Joystick links — bewegen &amp; zielen</span></div>
+            <div class="ctrl"><span class="ctrl__icn">⚽</span><span class="ctrl__label"><b>SCHUSS</b> — schießen / passen</span></div>
+            <div class="ctrl"><span class="ctrl__icn">⚡</span><span class="ctrl__label"><b>SPRINT</b> — schneller laufen</span></div>
+          </div>
+
+          <button class="btn-play" id="btnStart">ANSTOSS</button>
+          <p class="panel__hint">Quer halten für mehr Übersicht. Vor dem Schuss den Joystick nach oben/unten kippen, um in die Ecke zu zielen.</p>
+        </div>
+      </div>
+
+      <div class="overlay overlay--soft is-hidden" id="overlayGoal">
+        <div class="goal-burst">
+          <h2 class="goal-burst__word" id="goalWord">TOOOR!</h2>
+          <p class="goal-burst__by" id="goalBy"></p>
+        </div>
+      </div>
+
+      <div class="overlay is-hidden" id="overlayEnd">
+        <div class="panel">
+          <p class="panel__eyebrow" id="endLabel">ABPFIFF</p>
+          <h1 class="panel__title" id="endResult">2 : 1</h1>
+          <p class="panel__sub" id="endTeam">REISIG FC gewinnt</p>
+          <button class="btn-play" id="btnReplay">NOCHMAL</button>
+          <a class="back-link" href="../index.html">← Zurück zu Reisig &amp; Reisig</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
