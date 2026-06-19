@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FC Desktop — Mini Match</title>
+  <meta name="description" content="FC Mobile als Desktop-Nachbau — ein spielbares Mini-Match im Browser, gesteuert per Tastatur." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- HUD -->
+    <header class="hud">
+      <div class="hud__team hud__team--home">
+        <div class="badge badge--home">RR</div>
+        <span class="hud__name">REISIG FC</span>
+      </div>
+
+      <div class="hud__center">
+        <div class="scoreboard">
+          <span id="scoreHome" class="scoreboard__score">0</span>
+          <span class="scoreboard__sep">:</span>
+          <span id="scoreAway" class="scoreboard__score">0</span>
+        </div>
+        <div class="clock" id="clock">02:00</div>
+      </div>
+
+      <div class="hud__team hud__team--away">
+        <span class="hud__name">RIVALEN FC</span>
+        <div class="badge badge--away">RV</div>
+      </div>
+    </header>
+
+    <!-- PITCH -->
+    <div class="stage">
+      <canvas id="game" width="960" height="600"></canvas>
+
+      <!-- Overlays -->
+      <div class="overlay" id="overlayMenu">
+        <div class="panel">
+          <p class="panel__eyebrow">FC DESKTOP</p>
+          <h1 class="panel__title">MINI&nbsp;MATCH</h1>
+          <p class="panel__sub">FC Mobile — nachgebaut für den Desktop.</p>
+
+          <div class="controls">
+            <div class="ctrl"><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span><span class="ctrl__label">Bewegen</span></div>
+            <div class="ctrl"><span class="keys"><kbd>Leertaste</kbd></span><span class="ctrl__label">Schuss / Pass</span></div>
+            <div class="ctrl"><span class="keys"><kbd>Shift</kbd></span><span class="ctrl__label">Sprint</span></div>
+          </div>
+
+          <button class="btn-play" id="btnStart">ANSTOSS</button>
+          <p class="panel__hint">Du steuerst automatisch den Spieler, der dem Ball am nächsten ist.</p>
+        </div>
+      </div>
+
+      <div class="overlay overlay--soft is-hidden" id="overlayGoal">
+        <div class="goal-burst">
+          <h2 class="goal-burst__word" id="goalWord">TOOOR!</h2>
+          <p class="goal-burst__by" id="goalBy"></p>
+        </div>
+      </div>
+
+      <div class="overlay is-hidden" id="overlayEnd">
+        <div class="panel">
+          <p class="panel__eyebrow" id="endLabel">ABPFIFF</p>
+          <h1 class="panel__title" id="endResult">2 : 1</h1>
+          <p class="panel__sub" id="endTeam">REISIG FC gewinnt</p>
+          <button class="btn-play" id="btnReplay">NOCHMAL</button>
+          <a class="back-link" href="../index.html">← Zurück zu Reisig &amp; Reisig</a>
+        </div>
+      </div>
+    </div>
+
+    <footer class="foot">
+      <span>FC Desktop · Mini Match</span>
+      <a href="../index.html">reisigundreisig.de</a>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
